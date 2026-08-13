@@ -14,7 +14,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('to-do.html')
 
 @app.route('/submit', methods=['POST'])
 def submit():
@@ -26,5 +26,13 @@ def submit():
     except Exception as e:
         return f"❌ Error: {e}"
 
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+    try:
+        form_data =dict(request.form)
+        collection.insert_one(form_data)
+        return "✅ Todo item submitted successfully!"
+    except Exception as e :
+        return f"❌ Error: {e}"
 if __name__ == '__main__':
     app.run(debug =True)    
